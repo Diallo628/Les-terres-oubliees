@@ -33,6 +33,15 @@ small{color:#b9c6c0}
 </head>
 
 <body>
+<div id="intro">
+  <h1>⚔️ LES TERRES OUBLIÉES</h1>
+  <p>Un monde oublié attend son héros...</p>
+  <p>Explore les terres sauvages, combats tes ennemis et reconstruis ton village.</p>
+
+  <button onclick="commencerJeu()">
+    COMMENCER L'AVENTURE
+  </button>
+</div>
 
 <header>
 <h1>⚔️ Les Terres Oubliées</h1>
@@ -95,6 +104,10 @@ small{color:#b9c6c0}
 </div>
 
 <script>
+ function commencerJeu() {
+  document.getElementById("intro").style.display = "none";
+}
+
 let jeu = {
  niveau:1,
  xp:0,
