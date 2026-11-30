@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Les Terres Oubliées</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #141b19;
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 25px 10px;
+    background: #202c27;
+}
+
+h1 {
+    color: #e5c66b;
+    margin: 0;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    padding: 20px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    background: #26332e;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #202c27;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.explorer {
+    background: #d19a3e;
+    color: #111;
+}
+
+.ameliorer {
+    background: #4d8066;
+    color: white;
+}
+
+button:disabled {
+    background: #555;
+    color: #aaa;
+}
+
+#message {
+    min-height: 55px;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚔️ Les Terres Oubliées</h1>
+    <p>Explore. Survis. Reconstruis.</p>
+</header>
+
+<div class="container">
+
+    <div class="stats">
+        <div>
+            ❤️ Vie<br>
+            <strong id="vie">100</strong>
+        </div>
+
+        <div>
+            🪙 Pièces<br>
+            <strong id="pieces">0</strong>
+        </div>
+
+        <div>
+            🏚️ Village<br>
+            <strong id="niveau">1</strong>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🌲 Terres sauvages</h2>
+
+        <p id="message">
+            Ton aventure commence aux portes du village...
+        </p>
+
+        <button class="explorer" onclick="explorer()">
+            ⚔️ EXPLORER
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>🏚️ Ton village</h2>
+
+        <p>
+            Améliore ton village pour obtenir de meilleures récompenses.
+        </p>
+
+        <p>
+            Coût : <strong id="cout">20</strong> 🪙
+        </p>
+
+        <button
+            class="ameliorer"
+            id="boutonAmeliorer"
+            onclick="ameliorerVillage()"
+        >
+            ⬆️ AMÉLIORER
+        </button>
+    </div>
+
+</div>
+
+<script>
+let vie = 100;
+let pieces = 0;
+let niveau = 1;
+
+const sauvegarde = localStorage.getItem("terresOubliees");
+
+if (sauvegarde) {
+    const data = JSON.parse(sauvegarde);
+
+    vie = data.vie ?? 100;
+    pieces = data.pieces ?? 0;
+    niveau = data.niveau ?? 1;
+}
+
+function explorer() {
+
+    if (vie <= 0) {
+        document.getElementById("message").innerText =
+        "☠️ Tu es trop faible. Retourne au village.";
+       
