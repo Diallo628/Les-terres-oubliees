@@ -2,162 +2,340 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Les Terres Oubliées</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les Terres Oubliées V2</title>
 
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #141b19;
-    color: white;
-    text-align: center;
-}
-
-header {
-    padding: 25px 10px;
-    background: #202c27;
-}
-
-h1 {
-    color: #e5c66b;
-    margin: 0;
-}
-
-.container {
-    max-width: 500px;
-    margin: auto;
-    padding: 20px;
-}
-
-.stats {
-    display: flex;
-    justify-content: space-around;
-    background: #26332e;
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-}
-
-.card {
-    background: #202c27;
-    padding: 20px;
-    border-radius: 15px;
-    margin-bottom: 15px;
-}
-
-button {
-    width: 100%;
-    padding: 16px;
-    margin-top: 10px;
-    border: none;
-    border-radius: 10px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.explorer {
-    background: #d19a3e;
-    color: #111;
-}
-
-.ameliorer {
-    background: #4d8066;
-    color: white;
-}
-
-button:disabled {
-    background: #555;
-    color: #aaa;
-}
-
-#message {
-    min-height: 55px;
-    line-height: 1.5;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#101815;color:#fff;font-family:Arial,sans-serif}
+header{background:#1d2b25;text-align:center;padding:22px 10px}
+h1{color:#e5c66b;margin:0 0 8px}
+.container{max-width:600px;margin:auto;padding:15px}
+.card{background:#1d2b25;border-radius:16px;padding:18px;margin-bottom:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat{background:#293930;padding:10px 4px;border-radius:10px}
+.big{font-size:22px;font-weight:bold}
+button{width:100%;border:0;border-radius:10px;padding:15px;margin-top:9px;font-size:16px;font-weight:bold}
+.gold{background:#d4a34f;color:#17130b}
+.green{background:#52806a;color:white}
+.red{background:#a84d46;color:white}
+.blue{background:#426b85;color:white}
+button:disabled{opacity:.45}
+.bar{background:#101815;border-radius:10px;overflow:hidden;height:15px;margin:7px 0}
+.fill{height:100%;transition:.2s}
+.hp{background:#c65353}
+.xp{background:#dbb44b}
+.enemy{background:#a84d46}
+.item{background:#293930;padding:9px;border-radius:8px;margin:6px 0}
+#message{line-height:1.5;min-height:45px}
+small{color:#b9c6c0}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>⚔️ Les Terres Oubliées</h1>
-    <p>Explore. Survis. Reconstruis.</p>
+<h1>⚔️ Les Terres Oubliées</h1>
+<div>Explore • Combats • Survis • Reconstruis</div>
 </header>
 
 <div class="container">
 
-    <div class="stats">
-        <div>
-            ❤️ Vie<br>
-            <strong id="vie">100</strong>
-        </div>
+<div class="card">
+<div class="stats">
+<div class="stat">🧑 Niveau<br><span class="big" id="niveau">1</span></div>
+<div class="stat">🪙 Pièces<br><span class="big" id="pieces">0</span></div>
+<div class="stat">🏚️ Village<br><span class="big" id="village">1</span></div>
+</div>
 
-        <div>
-            🪙 Pièces<br>
-            <strong id="pieces">0</strong>
-        </div>
+<p>❤️ Vie : <span id="vie">100</span>/<span id="vieMax">100</span></p>
+<div class="bar"><div class="fill hp" id="hpBar"></div></div>
 
-        <div>
-            🏚️ Village<br>
-            <strong id="niveau">1</strong>
-        </div>
-    </div>
+<p>⭐ XP : <span id="xp">0</span>/<span id="xpMax">30</span></p>
+<div class="bar"><div class="fill xp" id="xpBar"></div></div>
 
-    <div class="card">
-        <h2>🌲 Terres sauvages</h2>
+<small>⚔️ Attaque : <span id="attaque">10</span> | 🛡️ Défense : <span id="defense">2</span></small>
+</div>
 
-        <p id="message">
-            Ton aventure commence aux portes du village...
-        </p>
+<div class="card" id="exploration">
+<h2>🌲 Terres sauvages</h2>
+<p id="message">Une route oubliée disparaît dans la forêt...</p>
+<button class="gold" onclick="explorer()">🗺️ EXPLORER</button>
+</div>
 
-        <button class="explorer" onclick="explorer()">
-            ⚔️ EXPLORER
-        </button>
-    </div>
+<div class="card" id="combat" style="display:none">
+<h2 id="ennemiNom">👹 Ennemi</h2>
 
-    <div class="card">
-        <h2>🏚️ Ton village</h2>
+<p>❤️ Ennemi : <span id="ennemiVie"></span>/<span id="ennemiMax"></span></p>
+<div class="bar"><div class="fill enemy" id="enemyBar"></div></div>
 
-        <p>
-            Améliore ton village pour obtenir de meilleures récompenses.
-        </p>
+<button class="red" onclick="attaquer()">⚔️ ATTAQUER</button>
+<button class="blue" onclick="fuir()">🏃 FUIR</button>
+</div>
 
-        <p>
-            Coût : <strong id="cout">20</strong> 🪙
-        </p>
+<div class="card">
+<h2>🎒 Inventaire</h2>
+<div id="inventaire">Ton sac est vide.</div>
+</div>
 
-        <button
-            class="ameliorer"
-            id="boutonAmeliorer"
-            onclick="ameliorerVillage()"
-        >
-            ⬆️ AMÉLIORER
-        </button>
-    </div>
+<div class="card">
+<h2>📜 Quête</h2>
+<p>Chasseur des terres : vaincre 5 créatures.</p>
+<p>Progression : <strong id="quete">0</strong>/5</p>
+<p id="queteEtat">Récompense : 50 🪙</p>
+</div>
+
+<div class="card">
+<h2>🏚️ Village niveau <span id="village2">1</span></h2>
+<p>Coût de l'amélioration : <strong id="coutVillage">40</strong> 🪙</p>
+<button class="green" onclick="ameliorerVillage()">⬆️ AMÉLIORER LE VILLAGE</button>
+<button class="blue" onclick="soigner()">❤️ SE SOIGNER (10 🪙)</button>
+</div>
 
 </div>
 
 <script>
-let vie = 100;
-let pieces = 0;
-let niveau = 1;
+let jeu = {
+ niveau:1,
+ xp:0,
+ vie:100,
+ vieMax:100,
+ pieces:0,
+ attaque:10,
+ defense:2,
+ village:1,
+ victoires:0,
+ queteReclamee:false,
+ inventaire:[]
+};
 
-const sauvegarde = localStorage.getItem("terresOubliees");
+let ennemi=null;
 
-if (sauvegarde) {
-    const data = JSON.parse(sauvegarde);
+const ancienne=localStorage.getItem("terresOubliees");
+const sauvegardeV2=localStorage.getItem("terresOublieesV2");
 
-    vie = data.vie ?? 100;
-    pieces = data.pieces ?? 0;
-    niveau = data.niveau ?? 1;
+if(sauvegardeV2){
+ try{
+   jeu={...jeu,...JSON.parse(sauvegardeV2)};
+ }catch(e){}
+}else if(ancienne){
+ try{
+   const a=JSON.parse(ancienne);
+   jeu.vie=a.vie ?? 100;
+   jeu.pieces=a.pieces ?? 0;
+   jeu.village=a.niveau ?? 1;
+ }catch(e){}
 }
 
-function explorer() {
+function xpNecessaire(){
+ return 30+(jeu.niveau-1)*20;
+}
 
-    if (vie <= 0) {
-        document.getElementById("message").innerText =
-        "☠️ Tu es trop faible. Retourne au village.";
-       
+function explorer(){
+ if(jeu.vie<=0){
+  message("☠️ Tu dois te soigner avant d'explorer.");
+  return;
+ }
+
+ const monstres=[
+  {nom:"🐺 Loup corrompu",vie:25,attaque:6,recompense:9,xp:10},
+  {nom:"💀 Squelette",vie:35,attaque:8,recompense:13,xp:14},
+  {nom:"👹 Gobelin",vie:45,attaque:10,recompense:18,xp:18}
+ ];
+
+ const base=monstres[Math.floor(Math.random()*monstres.length)];
+
+ ennemi={
+  ...base,
+  vie:base.vie+(jeu.niveau-1)*5,
+  max:base.vie+(jeu.niveau-1)*5,
+  attaque:base.attaque+(jeu.niveau-1)
+ };
+
+ document.getElementById("exploration").style.display="none";
+ document.getElementById("combat").style.display="block";
+ afficherEnnemi();
+}
+
+function attaquer(){
+ if(!ennemi)return;
+
+ const dommage=Math.max(1,jeu.attaque+Math.floor(Math.random()*5));
+ ennemi.vie-=dommage;
+
+ if(ennemi.vie<=0){
+  gagnerCombat(dommage);
+  return;
+ }
+
+ const degats=Math.max(1,ennemi.attaque-jeu.defense+Math.floor(Math.random()*4));
+ jeu.vie=Math.max(0,jeu.vie-degats);
+
+ message("⚔️ Tu infliges "+dommage+" dégâts. L'ennemi riposte : -"+degats+" ❤️.");
+
+ if(jeu.vie<=0){
+  message("☠️ Tu as été vaincu. Retourne au village pour te soigner.");
+  terminerCombat();
+ }
+
+ sauvegarder();
+ afficher();
+ afficherEnnemi();
+}
+
+function gagnerCombat(dommage){
+ jeu.pieces+=ennemi.recompense;
+ jeu.xp+=ennemi.xp;
+ jeu.victoires++;
+
+ let texte="🏆 Victoire ! +"+ennemi.recompense+" 🪙 et +"+ennemi.xp+" XP.";
+
+ if(Math.random()<0.25){
+   const objets=["🗡️ Épée ancienne","🛡️ Bouclier usé","🧪 Potion"];
+   const objet=objets[Math.floor(Math.random()*objets.length)];
+   jeu.inventaire.push(objet);
+   texte+=" Objet trouvé : "+objet+" !";
+ }
+
+ message(texte);
+ monterNiveau();
+ verifierQuete();
+ terminerCombat();
+ sauvegarder();
+ afficher();
+}
+
+function monterNiveau(){
+ while(jeu.xp>=xpNecessaire()){
+   jeu.xp-=xpNecessaire();
+   jeu.niveau++;
+   jeu.vieMax+=15;
+   jeu.vie=jeu.vieMax;
+   jeu.attaque+=3;
+   jeu.defense+=1;
+   message("✨ Niveau "+jeu.niveau+" ! Tes capacités augmentent.");
+ }
+}
+
+function verifierQuete(){
+ if(jeu.victoires>=5 && !jeu.queteReclamee){
+   jeu.pieces+=50;
+   jeu.queteReclamee=true;
+   message("📜 Quête accomplie ! Tu reçois 50 🪙.");
+ }
+}
+
+function fuir(){
+ message("🏃 Tu retournes au village.");
+ terminerCombat();
+ afficher();
+}
+
+function terminerCombat(){
+ ennemi=null;
+ document.getElementById("combat").style.display="none";
+ document.getElementById("exploration").style.display="block";
+}
+
+function ameliorerVillage(){
+ const cout=jeu.village*40;
+
+ if(jeu.pieces<cout){
+   message("❌ Pas assez de pièces.");
+   return;
+ }
+
+ jeu.pieces-=cout;
+ jeu.village++;
+ jeu.attaque+=2;
+ jeu.defense+=1;
+
+ message("🏰 Village amélioré au niveau "+jeu.village+" !");
+ sauvegarder();
+ afficher();
+}
+
+function soigner(){
+ if(jeu.pieces<10){
+   message("❌ Il faut 10 pièces.");
+   return;
+ }
+
+ if(jeu.vie>=jeu.vieMax){
+   message("❤️ Ta vie est déjà au maximum.");
+   return;
+ }
+
+ jeu.pieces-=10;
+ jeu.vie=jeu.vieMax;
+
+ message("❤️ Tu récupères toute ta vie.");
+ sauvegarder();
+ afficher();
+}
+
+function afficherEnnemi(){
+ if(!ennemi)return;
+
+ document.getElementById("ennemiNom").textContent=ennemi.nom;
+ document.getElementById("ennemiVie").textContent=Math.max(0,ennemi.vie);
+ document.getElementById("ennemiMax").textContent=ennemi.max;
+ document.getElementById("enemyBar").style.width=
+   Math.max(0,(ennemi.vie/ennemi.max)*100)+"%";
+}
+
+function message(t){
+ document.getElementById("message").textContent=t;
+}
+
+function afficher(){
+ document.getElementById("niveau").textContent=jeu.niveau;
+ document.getElementById("pieces").textContent=jeu.pieces;
+ document.getElementById("village").textContent=jeu.village;
+ document.getElementById("village2").textContent=jeu.village;
+
+ document.getElementById("vie").textContent=jeu.vie;
+ document.getElementById("vieMax").textContent=jeu.vieMax;
+ document.getElementById("xp").textContent=jeu.xp;
+ document.getElementById("xpMax").textContent=xpNecessaire();
+
+ document.getElementById("attaque").textContent=jeu.attaque;
+ document.getElementById("defense").textContent=jeu.defense;
+
+ document.getElementById("hpBar").style.width=
+   Math.max(0,(jeu.vie/jeu.vieMax)*100)+"%";
+
+ document.getElementById("xpBar").style.width=
+   Math.max(0,(jeu.xp/xpNecessaire())*100)+"%";
+
+ document.getElementById("coutVillage").textContent=jeu.village*40;
+
+ document.getElementById("quete").textContent=Math.min(jeu.victoires,5);
+
+ document.getElementById("queteEtat").textContent=
+   jeu.queteReclamee ? "✅ Quête accomplie" : "Récompense : 50 🪙";
+
+ const inv=document.getElementById("inventaire");
+
+ if(jeu.inventaire.length===0){
+   inv.textContent="Ton sac est vide.";
+ }else{
+   inv.innerHTML="";
+   jeu.inventaire.forEach(obj=>{
+     const d=document.createElement("div");
+     d.className="item";
+     d.textContent=obj;
+     inv.appendChild(d);
+   });
+ }
+}
+
+function sauvegarder(){
+ localStorage.setItem("terresOublieesV2",JSON.stringify(jeu));
+}
+
+afficher();
+</script>
+
+</body>
+</html>
